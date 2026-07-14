@@ -190,6 +190,7 @@ p
 # remotes::install_github("ajrgodfrey/BrailleR", upgrade=TRUE, quiet=TRUE)
 library(BrailleR)
 VI(p)
+GoSighted()
 ```
 
 ## alt text
@@ -200,6 +201,47 @@ Alt-text: Scatterplot with miles per gallon on the y-axis and horsepower on the 
 Usage: BrailleR, Cummulated cost: 0.001, Cummulated token usage: 434
 ```
 :::
+
+## WMFM: playing with the app
+
+:::: {.columns}
+::: {.column}
+[What's My Fitted Model?](https://www.stats-incubator.cloud.edu.au/shiny/wmfm/)
+
+- Lots of datasets available, based on data available in R packages.
+- Pretty easy to set up the model, but easy to make mistakes.
+- `Ollama` model available without paid account 
+
+Chose fruitfly.df. The default models was `fecundity~1`, need to change to `fecundity~strain`. 
+
+Explanation: *"Overall, flies from the NS strain produce substantially more eggs on average than those from RS or SS, while the RS and SS strains show similar, lower egg-laying rates."*
+:::
+
+::: {.column}
+
+::: {.fragment}
+
+What's missing? Basic plots of the *data*, like this:
+
+```{r}
+#| label: WMFM
+#| message: false
+#| fig-width: 6
+#| fig-height: 4
+#| out-width: 100%
+library(s20x)
+library(ggbeeswarm)
+data(fruitfly.df)
+ggplot(fruitfly.df, aes(x=strain, y=fecundity)) + 
+  geom_quasirandom() +
+  stat_summary(colour="red") +
+  theme_minimal()
+```
+
+:::
+
+:::
+::::
 
 ## Explaining complex models
 
@@ -226,6 +268,10 @@ applies to the entire data, but practically only if the model is a linear model.
 See my slides from useR! 2026 Jul 7, 2026 for resources:
 
 [Interactive Graphics for Understanding and Interpreting Nonlinear Model Behaviour in High Dimensions, using R](https://github.com/dicook/useR-2026/)
+
+<br>
+
+> Understanding of basic model explnations, will help to understand those of more complex models.
 
 :::
 ::::
